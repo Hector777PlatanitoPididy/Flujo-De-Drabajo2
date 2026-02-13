@@ -1,0 +1,37 @@
+name: Pipeline 5 Etapas con Manejo de Errores
+on: [push]
+
+jobs:
+  IF:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instruction Fetch
+        run: echo "Etapa IF - Fetch completado" && sleep 3
+
+  ID:
+    needs: IF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instruction Decode
+        run: echo "Etapa ID - Decode completado" && sleep 3
+
+  EX:
+    needs: ID
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute (FALLA INTENCIONAL)
+        run: echo "Error en etapa EX" && exit 1
+
+  MEM:
+    needs: EX
+    runs-on: ubuntu-latest
+    steps:
+      - name: Memory Access
+        run: echo "Etapa MEM completada"
+
+  WB:
+    needs: MEM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write Back
+        run: echo "Etapa WB completada"
