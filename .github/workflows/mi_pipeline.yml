@@ -1,0 +1,37 @@
+name: Pipeline 5 Etapas
+on: [push]
+
+jobs:
+  IF:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instruction Fetch
+        run: echo "Etapa IF - Obteniendo instruccion..." && sleep 3
+
+  ID:
+    needs: IF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instruction Decode
+        run: echo "Etapa ID - Decodificando instruccion..." && sleep 3
+
+  EX:
+    needs: ID
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute
+        run: echo "Etapa EX - Ejecutando instruccion..." && sleep 3
+
+  MEM:
+    needs: EX
+    runs-on: ubuntu-latest
+    steps:
+      - name: Memory Access
+        run: echo "Etapa MEM - Accediendo a memoria..." && sleep 3
+
+  WB:
+    needs: MEM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write Back
+        run: echo "Etapa WB - Escribiendo resultado..." && sleep 3
