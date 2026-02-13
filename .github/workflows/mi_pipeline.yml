@@ -1,0 +1,44 @@
+name: Pipeline 5 Etapas con Paralelismo
+on: [push]
+
+jobs:
+  IF:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instruction Fetch
+        run: echo "Etapa IF - Fetch" && sleep 3
+
+  ID:
+    needs: IF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instruction Decode
+        run: echo "Etapa ID - Decode" && sleep 3
+
+  EX:
+    needs: ID
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute
+        run: echo "Etapa EX - Execute" && sleep 3
+
+  MEM_Frontend:
+    needs: EX
+    runs-on: ubuntu-latest
+    steps:
+      - name: Memory Access Frontend
+        run: echo "Etapa MEM Frontend" && sleep 5
+
+  MEM_Backend:
+    needs: EX
+    runs-on: ubuntu-latest
+    steps:
+      - name: Memory Access Backend
+        run: echo "Etapa MEM Backend" && sleep 5
+
+  WB:
+    needs: [MEM_Frontend, MEM_Backend]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write Back
+        run: echo "Etapa WB - Write Back completado"
